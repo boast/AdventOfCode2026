@@ -1,0 +1,37 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.java]
+max_line_length = 120
+ij_continuation_indent_size = 8
+ij_java_keep_indents_on_empty_lines = false
+
+# Stream / builder chains: one call per line, receiver + first call stay together
+#   input.stream()
+#           .map(...)
+#           .collect(...);
+ij_java_method_call_chain_wrap = on_every_item
+ij_java_wrap_first_method_in_call_chain = false
+ij_java_align_multiline_chained_methods = false
+ij_java_keep_builder_methods_indents = false
+ij_java_builder_methods = stream,map,mapToInt,mapToLong,mapToObj,filter,flatMap,sorted,distinct,limit,skip,peek,boxed,collect,reduce,toList,forEach,sum,count,min,max,anyMatch,allMatch,noneMatch,findFirst,findAny,entrySet,keySet,values,builder,build
+
+# Method declaration parameters: chop down when too long, "(" and ")" on their own lines
+ij_java_method_parameters_wrap = on_every_item
+ij_java_align_multiline_parameters = false
+ij_java_method_parameters_new_line_after_left_paren = true
+ij_java_method_parameters_right_paren_on_new_line = true
+
+# Method call arguments: chop down when too long, not aligned
+ij_java_call_parameters_wrap = on_every_item
+ij_java_align_multiline_parameters_in_calls = false
+
+# Field groups aligned in columns (as in DayBase)
+ij_java_align_group_field_declarations = true
+
+ij_java_keep_line_breaks = true

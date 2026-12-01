@@ -1,0 +1,7 @@
+# Puzzle inputs must not be published: the "aocinput" clean filter replaces
+# their content with a placeholder whenever they are staged.
+# Enable per clone with:
+#   git config filter.aocinput.clean 'cat >/dev/null; n=$(basename %f .txt); printf "Replace with Day %%s input data\n" "${n#day}"'
+#   git config filter.aocinput.smudge cat
+#   git config filter.aocinput.required true
+src/main/resources/input/day*.txt filter=aocinput
