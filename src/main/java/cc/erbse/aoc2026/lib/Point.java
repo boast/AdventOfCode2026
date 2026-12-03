@@ -39,7 +39,11 @@ public record Point(long x, long y) implements Pointable {
         final var other = pointable.toPoint();
         return new Point(subtractExact(x, other.x), subtractExact(y, other.y));
     }
-    
+
+    public Offset offsetTo(final Point other) {
+        return new Offset(subtractExact(other.x, x), subtractExact(other.y, y));
+    }
+
     public Point mul(final long factor) {
         return new Point(multiplyExact(x, factor), multiplyExact(y, factor));
     }
