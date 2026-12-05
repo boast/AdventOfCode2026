@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,8 +18,8 @@ import java.util.function.LongPredicate;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-import static cc.erbse.aoc2026.lib.Algorithms.SearchType.BFS;
-import static cc.erbse.aoc2026.lib.Algorithms.SearchType.DFS;
+import static cc.erbse.aoc2026.lib.Algorithms.TraversalOrder.BFS;
+import static cc.erbse.aoc2026.lib.Algorithms.TraversalOrder.DFS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
@@ -172,5 +173,49 @@ class AlgorithmsTest {
         assertThat(actualBfs.visitedNodes()).containsExactlyInAnyOrderElementsOf(expectedVisitedBfs);
         assertThat(actualDfs.goalNode()).hasValue("G");
         assertThat(actualDfs.visitedNodes()).containsExactlyInAnyOrderElementsOf(expectedVisitedDfs);
+    }
+
+    @ParameterizedTest
+    @MethodSource("traversalOrders")
+    void traverseVisitsEveryReachableNodeOnce(final Algorithms.TraversalOrder order) {
+        final Map<String, List<String>> graph = Map.of(
+                "S", List.of("A"), //
+                "A", List.of("B", "G"), //
+                "B", List.of("A"), //
+                "G", List.of(), //
+                "C", List.of("S")
+        );
+        final var expanded = new ArrayList<String>();
+
+        final var actual = Algorithms.traverse("S", node -> {
+            expanded.add(node);
+            return graph.get(node);
+        }, order);
+
+        assertThat(actual).containsExactlyInAnyOrder("S", "A", "B", "G");
+        assertThat(expanded).containsExactlyInAnyOrder("S", "A", "B", "G");
+    }
+
+    @ParameterizedTest
+    @MethodSource("traversalOrders")
+    void traverseExpandsEachGridCellOnce(final Algorithms.TraversalOrder order) {
+        final var size     = 10;
+        final var expanded = new ArrayList<List<Integer>>();
+
+        final var actual = Algorithms.traverse(List.of(0, 0), cell -> {
+            expanded.add(cell);
+            final var x = cell.get(0);
+            final var y = cell.get(1);
+            return Stream.of(List.of(x + 1, y), List.of(x, y + 1), List.of(x - 1, y), List.of(x, y - 1))
+                    .filter(n -> n.get(0) >= 0 && n.get(0) < size && n.get(1) >= 0 && n.get(1) < size)
+                    .toList();
+        }, order);
+
+        assertThat(actual).hasSize(size * size);
+        assertThat(expanded).hasSize(size * size);
+    }
+
+    private static Stream<Algorithms.TraversalOrder> traversalOrders() {
+        return Stream.of(BFS, DFS);
     }
 }

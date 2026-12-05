@@ -68,52 +68,63 @@ public class Algorithms {
     public record SearchResult<T>(Optional<T> goalNode, Set<T> visitedNodes) {
     }
     
-    public sealed interface SearchType permits SearchType.BreadthFirstSearchType, SearchType.DepthFirstSearchType {
-        
-        SearchType BFS = new BreadthFirstSearchType();
-        SearchType DFS = new DepthFirstSearchType();
-        
+    public sealed interface TraversalOrder permits TraversalOrder.BreadthFirst, TraversalOrder.DepthFirst {
+
+        TraversalOrder BFS = new BreadthFirst();
+        TraversalOrder DFS = new DepthFirst();
+
         <T> T remove(ArrayDeque<T> queue);
-        
-        final class BreadthFirstSearchType implements SearchType {
+
+        final class BreadthFirst implements TraversalOrder {
             @Override
             public <T> T remove(final ArrayDeque<T> queue) {
                 return queue.removeFirst();
             }
         }
-        
-        final class DepthFirstSearchType implements SearchType {
+
+        final class DepthFirst implements TraversalOrder {
             @Override
             public <T> T remove(final ArrayDeque<T> queue) {
                 return queue.removeLast();
             }
         }
     }
-    
+
     public static <T> SearchResult<T> search(
             final T start,
             final Function<T, Collection<T>> findNeighbors,
             final Predicate<T> isGoal,
-            final SearchType searchType
+            final TraversalOrder order
     ) {
         final var queue   = new ArrayDeque<>(Set.of(start));
         final var visited = new HashSet<T>();
-        
+
         while (!queue.isEmpty()) {
-            final var current = searchType.remove(queue);
+            final var current = order.remove(queue);
+            if (visited.contains(current)) {
+                continue;
+            }
             visited.add(current);
-            
+
             if (isGoal.test(current)) {
                 return new SearchResult<>(Optional.of(current), visited);
             }
-            
+
             final var notVisitedNeighbors = findNeighbors.apply(current)
-                                                         .stream()
-                                                         .filter(n -> !visited.contains(n))
-                                                         .toList();
+                    .stream()
+                    .filter(n -> !visited.contains(n))
+                    .toList();
             queue.addAll(notVisitedNeighbors);
         }
-        
+
         return new SearchResult<>(Optional.empty(), visited);
+    }
+
+    public static <T> Set<T> traverse(
+            final T start,
+            final Function<T, Collection<T>> findNeighbors,
+            final TraversalOrder order
+    ) {
+        return search(start, findNeighbors, _ -> false, order).visitedNodes();
     }
 }
