@@ -127,4 +127,22 @@ public class Algorithms {
     ) {
         return search(start, findNeighbors, _ -> false, order).visitedNodes();
     }
+
+    public static <T> Map<T, Integer> distances(final T start, final Function<T, Collection<T>> findNeighbors) {
+        final var distances = new HashMap<T, Integer>();
+        distances.put(start, 0);
+        final var queue = new ArrayDeque<>(List.of(start));
+
+        while (!queue.isEmpty()) {
+            final var current = queue.removeFirst();
+            for (final var neighbor : findNeighbors.apply(current)) {
+                if (!distances.containsKey(neighbor)) {
+                    distances.put(neighbor, distances.get(current) + 1);
+                    queue.addLast(neighbor);
+                }
+            }
+        }
+
+        return distances;
+    }
 }

@@ -215,6 +215,22 @@ class AlgorithmsTest {
         assertThat(expanded).hasSize(size * size);
     }
 
+    @Test
+    void distancesAreShortestStepCountsToReachableNodes() {
+        final Map<String, List<String>> graph = Map.of(
+                "S", List.of("A", "C"), //
+                "A", List.of("B", "S"), //
+                "B", List.of("G"), //
+                "C", List.of("G"), //
+                "G", List.of(), //
+                "X", List.of("S")
+        );
+
+        final var actual = Algorithms.distances("S", graph::get);
+
+        assertThat(actual).containsExactlyInAnyOrderEntriesOf(Map.of("S", 0, "A", 1, "C", 1, "B", 2, "G", 2));
+    }
+
     private static Stream<Algorithms.TraversalOrder> traversalOrders() {
         return Stream.of(BFS, DFS);
     }
