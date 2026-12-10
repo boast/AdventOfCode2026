@@ -231,6 +231,35 @@ class AlgorithmsTest {
         assertThat(actual).containsExactlyInAnyOrderEntriesOf(Map.of("S", 0, "A", 1, "C", 1, "B", 2, "G", 2));
     }
 
+    @Test
+    void aStarFindsFewestStepsToGoal() {
+        final Map<String, List<String>> graph = Map.of(
+                "S", List.of("A", "C"), //
+                "A", List.of("B"), //
+                "B", List.of("G"), //
+                "C", List.of("G"), //
+                "G", List.of()
+        );
+        final Map<String, Integer> estimates = Map.of("S", 2, "A", 2, "B", 1, "C", 1, "G", 0);
+
+        final var actual = Algorithms.aStar("S", graph::get, node -> node.equals("G"), estimates::get);
+
+        assertThat(actual).hasValue(2);
+    }
+
+    @Test
+    void aStarIsEmptyWhenGoalIsUnreachable() {
+        final Map<String, List<String>> graph = Map.of(
+                "S", List.of("A"), //
+                "A", List.of("S"), //
+                "G", List.of()
+        );
+
+        final var actual = Algorithms.aStar("S", graph::get, node -> node.equals("G"), _ -> 0);
+
+        assertThat(actual).isEmpty();
+    }
+
     private static Stream<Algorithms.TraversalOrder> traversalOrders() {
         return Stream.of(BFS, DFS);
     }

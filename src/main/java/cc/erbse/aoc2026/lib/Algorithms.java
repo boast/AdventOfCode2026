@@ -5,6 +5,7 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.function.LongPredicate;
 import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 public class Algorithms {
     private Algorithms() {
@@ -144,5 +145,36 @@ public class Algorithms {
         }
 
         return distances;
+    }
+
+    private record AStarStep<T>(T node, int steps, int priority) {
+    }
+
+    public static <T> OptionalInt aStar(
+            final T start,
+            final Function<T, Collection<T>> findNeighbors,
+            final Predicate<T> isGoal,
+            final ToIntFunction<T> estimateRemaining
+    ) {
+        final var queue   = new PriorityQueue<AStarStep<T>>(Comparator.comparingInt(AStarStep::priority));
+        final var visited = new HashSet<T>();
+        queue.add(new AStarStep<>(start, 0, estimateRemaining.applyAsInt(start)));
+
+        while (!queue.isEmpty()) {
+            final var current = queue.poll();
+            if (isGoal.test(current.node())) {
+                return OptionalInt.of(current.steps());
+            }
+            if (visited.add(current.node())) {
+                final var steps = current.steps() + 1;
+                for (final var neighbor : findNeighbors.apply(current.node())) {
+                    if (!visited.contains(neighbor)) {
+                        queue.add(new AStarStep<>(neighbor, steps, steps + estimateRemaining.applyAsInt(neighbor)));
+                    }
+                }
+            }
+        }
+
+        return OptionalInt.empty();
     }
 }
