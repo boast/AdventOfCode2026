@@ -98,6 +98,7 @@
                 <configuration>
                     <argLine>-javaagent:${org.mockito:mockito-core:jar} -Xshare:off</argLine>
                     <parallel>all</parallel>
+                    <forkedProcessTimeoutInSeconds>30</forkedProcessTimeoutInSeconds>
                 </configuration>
             </plugin>
             <plugin>

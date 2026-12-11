@@ -12,10 +12,6 @@ import static java.util.stream.Collectors.groupingBy;
 
 public class Day01 extends DayBase {
 
-    public Day01() {
-        super("01");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day01().execute();
     }

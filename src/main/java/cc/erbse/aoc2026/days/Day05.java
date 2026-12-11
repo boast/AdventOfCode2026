@@ -7,17 +7,12 @@ import java.util.function.Function;
 import java.util.function.LongUnaryOperator;
 import java.util.function.ToLongFunction;
 
-import static cc.erbse.aoc2026.lib.Algorithms.TraversalOrder.BFS;
-import static cc.erbse.aoc2026.lib.Algorithms.traverse;
+import static cc.erbse.aoc2026.lib.Graphs.traverse;
 
 public class Day05 extends DayBase {
 
     private static final int  MAX_PRESSES       = 3;
     private static final long MAX_DISPLAY_VALUE = 9999;
-
-    public Day05() {
-        super("05");
-    }
 
     static void main(final String[] ignoredArgs) {
         new Day05().execute();
@@ -43,7 +38,7 @@ public class Day05 extends DayBase {
             final Function<T, Collection<T>> nextStates,
             final ToLongFunction<T> toValue
     ) {
-        return traverse(start, nextStates, BFS)
+        return traverse(start, nextStates)
                 .stream()
                 .mapToLong(toValue)
                 .distinct()

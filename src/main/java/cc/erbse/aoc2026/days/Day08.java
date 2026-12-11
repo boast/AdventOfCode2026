@@ -8,10 +8,6 @@ public class Day08 extends DayBase {
     private static final long PART1_OFFSET = 0L;
     private static final long PART2_OFFSET = 100_000_000_000_000L;
 
-    public Day08() {
-        super("08");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day08().execute();
     }

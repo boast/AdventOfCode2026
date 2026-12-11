@@ -21,10 +21,6 @@ public class Day09 extends DayBase {
     private static final int CONNECTS_LEFT  = shapes("-7J");
     private static final int CONNECTS_RIGHT = shapes("-FL");
 
-    public Day09() {
-        super("09");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day09().execute();
     }

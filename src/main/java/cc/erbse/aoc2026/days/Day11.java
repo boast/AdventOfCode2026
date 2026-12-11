@@ -8,17 +8,13 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import static cc.erbse.aoc2026.lib.Functions.single;
+import static cc.erbse.aoc2026.lib.CollectionUtils.single;
 import static java.math.BigInteger.ONE;
 import static java.math.BigInteger.ZERO;
 
 public class Day11 extends DayBase {
 
     private static final BigInteger ITEM = BigInteger.valueOf(2026);
-
-    public Day11() {
-        super("11");
-    }
 
     static void main(final String[] ignoredArgs) {
         new Day11().execute();

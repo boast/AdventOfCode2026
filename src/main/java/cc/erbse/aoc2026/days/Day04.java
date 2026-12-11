@@ -9,10 +9,6 @@ public class Day04 extends DayBase {
 
     private static final char UNKNOWN = '?';
 
-    public Day04() {
-        super("04");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day04().execute();
     }

@@ -22,6 +22,11 @@ class OffsetTest {
     }
 
     @Test
+    void parse() {
+        assertThat(Offset.parse("-2,3")).isEqualTo(new Offset(-2, 3));
+    }
+
+    @Test
     void offsetTo() {
         assertThat(new Point(1, 2).offsetTo(new Point(4, 0))).isEqualTo(new Offset(3, -2));
     }

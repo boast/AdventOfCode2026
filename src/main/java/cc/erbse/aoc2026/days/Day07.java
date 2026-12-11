@@ -12,10 +12,6 @@ public class Day07 extends DayBase {
     private static final String TARGET_PART1 = "SHOVEL";
     private static final String TARGET_PART2 = "X";
 
-    public Day07() {
-        super("07");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day07().execute();
     }
@@ -70,12 +66,9 @@ public class Day07 extends DayBase {
             final var words = line.split(" ");
             final var name  = words[0];
             return switch (words[2]) {
-                case "at" -> at(name, parsePoint(words[3]));
+                case "at" -> at(name, Point.parse(words[3]));
                 case "between" -> between(name, words[3], words[5]);
-                default -> {
-                    final var offset = parsePoint(words[2]);
-                    yield relative(name, words[4], new Offset(offset.x(), offset.y()));
-                }
+                default -> relative(name, words[4], Offset.parse(words[2]));
             };
         }
 
@@ -100,10 +93,5 @@ public class Day07 extends DayBase {
                     context.mkEq(context.mkMul(two, y(name)), context.mkAdd(y(first), y(second)))
             );
         }
-    }
-
-    private static Point parsePoint(final String text) {
-        final var parts = text.split(",");
-        return new Point(Long.parseLong(parts[0]), Long.parseLong(parts[1]));
     }
 }

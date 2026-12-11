@@ -10,23 +10,19 @@ import java.util.function.Predicate;
 
 public class Day03 extends DayBase {
 
-    public Day03() {
-        super("03");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day03().execute();
     }
 
     @Override
     protected Object part1(final List<String> input) {
-        final var map = Grid.parse(input, '#');
+        final var map = Grid.parse(input);
         return countSquares(map, Offset::isAxisAligned);
     }
 
     @Override
     protected Object part2(final List<String> input) {
-        final var map = Grid.parse(input, '#');
+        final var map = Grid.parse(input);
         return countSquares(map, _ -> true);
     }
 

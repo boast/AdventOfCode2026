@@ -1,8 +1,9 @@
 package cc.erbse.aoc2026.days;
 
-import cc.erbse.aoc2026.lib.Algorithms;
+import cc.erbse.aoc2026.lib.Graphs;
 import cc.erbse.aoc2026.lib.Direction;
 import cc.erbse.aoc2026.lib.Grid;
+import cc.erbse.aoc2026.lib.Parse;
 import cc.erbse.aoc2026.lib.Point;
 
 import java.util.Arrays;
@@ -13,10 +14,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Day10 extends DayBase {
-
-    public Day10() {
-        super("10");
-    }
 
     static void main(final String[] ignoredArgs) {
         new Day10().execute();
@@ -37,15 +34,16 @@ public class Day10 extends DayBase {
     }
 
     private static Stream<Region> regions(final List<String> input) {
-        return Arrays.stream(String.join("\n", input).split("\n\n"))
-                .map(block -> Region.parse(block.lines().toList()));
+        return Parse.blocks(input)
+                .stream()
+                .map(Region::parse);
     }
 
     private record Region(Set<Point> walls, List<Point> robots, Set<Point> shelters) {
 
         static Region parse(final List<String> lines) {
             return new Region(
-                    Grid.parse(lines, '#'),
+                    Grid.parse(lines),
                     List.copyOf(Grid.parse(lines, '@')),
                     Grid.parse(lines, 'S')
             );
@@ -58,7 +56,7 @@ public class Day10 extends DayBase {
 
         long fewestBroadcasts() {
             final var shelterDistance = shelterDistances();
-            return Algorithms.aStar(
+            return Graphs.aStar(
                     robots,
                     this::broadcasts,
                     shelters::containsAll,
@@ -79,12 +77,12 @@ public class Day10 extends DayBase {
 
         private Map<Point, Integer> shelterDistances() {
             return shelters.stream()
-                    .flatMap(shelter -> Algorithms.distances(shelter, this::openNeighbours).entrySet().stream())
+                    .flatMap(shelter -> Graphs.distances(shelter, this::openNeighbours).entrySet().stream())
                     .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, Math::min));
         }
 
         private List<Point> openNeighbours(final Point point) {
-            return point.getAdjacent().stream()
+            return point.neighbors().stream()
                     .filter(neighbour -> !walls.contains(neighbour))
                     .toList();
         }

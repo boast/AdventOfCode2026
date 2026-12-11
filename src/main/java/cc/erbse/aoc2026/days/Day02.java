@@ -8,10 +8,6 @@ public class Day02 extends DayBase {
     private static final String MAX_WRAP_ORDER = COLORS.charAt(0) +
             new StringBuilder(COLORS.substring(1)).reverse().toString();
 
-    public Day02() {
-        super("02");
-    }
-
     static void main(final String[] ignoredArgs) {
         new Day02().execute();
     }

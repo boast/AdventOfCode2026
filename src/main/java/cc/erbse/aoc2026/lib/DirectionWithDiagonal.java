@@ -1,5 +1,13 @@
 package cc.erbse.aoc2026.lib;
 
+/**
+ * The eight compass directions in screen coordinates, ordered clockwise starting with {@link #UP}.
+ * <p>
+ * Use when: diagonals count, e.g. searching a word in every direction of a letter grid.
+ * <pre>{@code
+ * for (var direction : DirectionWithDiagonal.values()) { matches(start, direction, "XMAS"); }
+ * }</pre>
+ */
 @SuppressWarnings("DuplicatedCode")
 public enum DirectionWithDiagonal implements Pointable {
     UP,
@@ -11,7 +19,12 @@ public enum DirectionWithDiagonal implements Pointable {
     LEFT,
     UP_LEFT,
     ;
-    
+
+    /**
+     * The reverse direction.
+     *
+     * @return direction turned by 180 degrees
+     */
     public DirectionWithDiagonal opposite() {
         return switch (this) {
             case UP -> DOWN;
@@ -24,7 +37,12 @@ public enum DirectionWithDiagonal implements Pointable {
             case UP_LEFT -> DOWN_RIGHT;
         };
     }
-    
+
+    /**
+     * Turns clockwise by one eighth.
+     *
+     * @return direction turned by 45 degrees clockwise
+     */
     public DirectionWithDiagonal turnRight45() {
         return switch (this) {
             case UP -> UP_RIGHT;
@@ -37,7 +55,12 @@ public enum DirectionWithDiagonal implements Pointable {
             case UP_LEFT -> UP;
         };
     }
-    
+
+    /**
+     * Turns counterclockwise by one eighth.
+     *
+     * @return direction turned by 45 degrees counterclockwise
+     */
     public DirectionWithDiagonal turnLeft45() {
         return switch (this) {
             case UP -> UP_LEFT;
@@ -50,15 +73,25 @@ public enum DirectionWithDiagonal implements Pointable {
             case UP_RIGHT -> UP;
         };
     }
-    
+
+    /**
+     * Turns clockwise by a quarter.
+     *
+     * @return direction turned by 90 degrees clockwise
+     */
     public DirectionWithDiagonal turnRight90() {
         return turnRight45().turnRight45();
     }
-    
+
+    /**
+     * Turns counterclockwise by a quarter.
+     *
+     * @return direction turned by 90 degrees counterclockwise
+     */
     public DirectionWithDiagonal turnLeft90() {
         return turnLeft45().turnLeft45();
     }
-    
+
     @Override
     public Point toPoint() {
         return switch (this) {

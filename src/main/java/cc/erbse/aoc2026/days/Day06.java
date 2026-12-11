@@ -4,7 +4,7 @@ import cc.erbse.aoc2026.lib.Point;
 
 import java.util.*;
 
-import static cc.erbse.aoc2026.lib.Algorithms.distances;
+import static cc.erbse.aoc2026.lib.Graphs.distances;
 import static java.util.stream.Collectors.toMap;
 
 public class Day06 extends DayBase {
@@ -16,10 +16,6 @@ public class Day06 extends DayBase {
             new Anchor(2, new Point(29, 59)),
             new Anchor(3, new Point(56, 35))
     );
-
-    public Day06() {
-        super("06");
-    }
 
     static void main(final String[] ignoredArgs) {
         new Day06().execute();
